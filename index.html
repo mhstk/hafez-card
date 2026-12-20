@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex">
 <title>فال حافظ</title>
 <style>
-@font-face { font-family: IranNastaliq; src: url(fonts/IranNastaliq.woff2) format('woff2'); font-display: block; }
 @font-face { font-family: Parastoo; src: url(fonts/Parastoo.woff2) format('woff2'); font-display: block; }
 @font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
 :root { --bg: #160d10; --ink: #f1e6d0; --mute: #ab977f; --gold: #d2ad65; --red: #b52b33; --rule: rgba(210, 173, 101, .3); --btn: #f2e7d1; --btn-ink: #1a0f11; --row: rgba(255, 255, 255, .04); }
@@ -23,8 +22,8 @@ body { background: var(--bg); color: var(--ink); font-family: Vazirmatn, sans-se
 @keyframes spin { to { transform: rotate(360deg); } }
 .hero .st { position: absolute; width: 300px; left: 50%; margin-left: -150px; bottom: 4px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .35)); }
 .hero small { position: relative; display: block; font-size: 13px; color: var(--mute); }
-.hero h1 { position: relative; font-size: 76px; line-height: 1.35; color: var(--gold); margin-top: 14px; }
-.hero h1.mix { font-size: 44px; line-height: 1.5; margin: 26px 0 10px; }
+/* titles use Vazirmatn on phones: iPhone browsers mis-shape the IranNastaliq web font (broken AAT table) */
+.hero h1 { position: relative; font: 700 42px/1.5 Vazirmatn, sans-serif; color: var(--gold); margin: 26px 18px 10px; }
 .hero .no { position: relative; font-size: 14px; color: var(--mute); padding: 0 24px; }
 .sec { padding: 26px 28px 6px; }
 .lbl { font-size: 13px; font-weight: 600; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -94,7 +93,7 @@ async function load(n) { if (!cache[n]) cache[n] = fetch('data/' + n + '.json').
 
 function hero(title, sub, day) {
   return `<div class="hero"><img class="sh" src="art/shamseh-b.webp" alt=""><small>${esc(dateLabel(day))}</small>
-    <h1 class="nast ${isLatin(title) ? 'mix' : ''}">${esc(title)}</h1><div class="no">${sub}</div><img class="st" src="art/still-yalda.webp" alt=""></div>`;
+    <h1>${esc(title)}</h1><div class="no">${sub}</div><img class="st" src="art/still-yalda.webp" alt=""></div>`;
 }
 async function renderOne(n, name, day, label, backTo) {
   const g = await load(n), t = g.tabir || {};
@@ -164,7 +163,7 @@ async function saveImage(who, n, guide, t, day) {
   if (sh) { x.globalAlpha = .25; x.drawImage(sh, W / 2 - 520, -260, 1040, 1040); x.globalAlpha = 1; }
   x.direction = 'rtl'; x.textAlign = 'center';
   x.fillStyle = col.mute; x.font = '34px Vazirmatn'; x.fillText(dateLabel(day), W / 2, 120);
-  x.fillStyle = col.gold; x.font = isLatin(who) ? '600 108px Vazirmatn' : '170px IranNastaliq'; x.fillText(who, W / 2, isLatin(who) ? 300 : 320);
+  x.fillStyle = col.gold; let tf = 108; do { x.font = '700 ' + tf + 'px Vazirmatn'; tf -= 4; } while (x.measureText(who).width > W - 120 && tf > 48); x.fillText(who, W / 2, 300);
   x.fillStyle = col.mute; x.font = '34px Vazirmatn'; x.fillText('غزل ' + fa(n), W / 2, 400);
   if (st) x.drawImage(st, W / 2 - 300, 440, 600, 600 * st.height / st.width);
   x.fillStyle = col.ink; for (const [k, y] of [[0, 1010], [1, 1090]]) { let f = 50; do { x.font = f + 'px Parastoo'; f -= 2; } while (x.measureText(guide[k]).width > W - 100 && f > 26); x.fillText(guide[k], W / 2, y); }
