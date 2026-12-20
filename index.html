@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>فال حافظ</title>
+<style>
+@font-face { font-family: IranNastaliq; src: url(fonts/IranNastaliq.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Parastoo; src: url(fonts/Parastoo.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+:root { --bg: #160d10; --ink: #f1e6d0; --mute: #ab977f; --gold: #d2ad65; --red: #b52b33; --rule: rgba(210, 173, 101, .3); --btn: #f2e7d1; --btn-ink: #1a0f11; --row: rgba(255, 255, 255, .04); }
+.paper { --bg: #efe2c6; --ink: #2b1d17; --mute: #7a634d; --gold: #9c7330; --red: #9b2420; --rule: rgba(156, 115, 48, .35); --btn: #2b1d17; --btn-ink: #f4ead6; --row: rgba(0, 0, 0, .04); }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); font-family: Vazirmatn, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.card { max-width: 460px; margin: 0 auto; position: relative; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
+.paper .card { border-inline: 1px solid var(--gold); outline: 1px solid var(--red); outline-offset: -7px; }
+.nast { font-family: IranNastaliq, serif; font-weight: normal; }
+.mix { font-family: Vazirmatn, sans-serif !important; font-weight: 600 !important; }
+.hero { position: relative; height: 470px; overflow: hidden; text-align: center; padding-top: 40px; }
+.hero .sh { position: absolute; width: 520px; left: 50%; top: -70px; margin-left: -260px; opacity: .28; animation: spin 240s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero .st { position: absolute; width: 300px; left: 50%; margin-left: -150px; bottom: 4px; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .35)); }
+.hero small { position: relative; display: block; font-size: 13px; color: var(--mute); }
+.hero h1 { position: relative; font-size: 76px; line-height: 1.35; color: var(--gold); margin-top: 14px; }
+.hero h1.mix { font-size: 44px; line-height: 1.5; margin: 26px 0 10px; }
+.hero .no { position: relative; font-size: 14px; color: var(--mute); padding: 0 24px; }
+.sec { padding: 26px 28px 6px; }
+.lbl { font-size: 13px; font-weight: 600; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.lbl::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.guide { font-family: Parastoo; font-size: 19.5px; line-height: 2; text-align: center; }
+.guide .m2 { padding-right: 28px; }
+.gm { font-size: 13.5px; color: var(--mute); text-align: center; line-height: 1.9; margin-top: 6px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px 20px; padding: 20px 20px 4px; text-align: center; }
+.facts small { display: block; font-size: 12px; color: var(--mute); } .facts b { font-size: 16px; color: var(--gold); }
+p.t { font-size: 15.5px; line-height: 2.05; opacity: .95; }
+h3 { font-size: 15px; font-weight: 700; margin: 18px 0 4px; }
+h3 i { display: inline-block; width: 7px; height: 7px; transform: rotate(45deg); background: var(--red); margin-left: 9px; vertical-align: middle; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 28px 6px; height: 54px; border-radius: 27px; background: var(--btn); color: var(--btn-ink);
+  font: 600 16px Vazirmatn, sans-serif; border: 0; width: calc(100% - 56px); cursor: pointer; }
+.btn svg { width: 16px; height: 16px; }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); height: 46px; font-size: 14px; }
+.poem { font-family: Parastoo; font-size: 17px; line-height: 1.95; }
+.poem .b { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.poem .b:last-child { border: 0; }
+.poem .b.cur { color: var(--gold); }
+.poem .m2 { padding-right: 24px; }
+.foot { text-align: center; padding: 22px 28px 40px; }
+.foot p { font-size: 12px; color: var(--mute); margin-top: 18px; line-height: 1.9; }
+.list a { display: block; padding: 16px 28px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.list a:active { background: var(--row); }
+.list b { font-size: 17px; } .list b.mix { font-size: 16px; } .list .n { font-size: 12.5px; color: var(--mute); margin-right: 8px; }
+.list .g { font-family: Parastoo; font-size: 16px; color: var(--gold); margin-top: 6px; line-height: 1.8; }
+.back { display: inline-flex; margin: 16px 20px 0; font-size: 14px; color: var(--gold); text-decoration: none; }
+.err { padding: 120px 30px; text-align: center; color: var(--mute); line-height: 2; }
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+'use strict';
+const FA = '۰۱۲۳۴۵۶۷۸۹', fa = (s) => String(s).replace(/\d/g, (d) => FA[d]);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isLatin = (s) => /[A-Za-z]/.test(s || '');
+const $ = (s) => document.querySelector(s);
+const TOPICS = [['love', 'عشق و رابطه'], ['work', 'کار و مال'], ['warn', 'موانع و هشدارها'], ['result', 'نتیجهٔ نیت'], ['advice', 'توصیهٔ حافظ'], ['intent', 'دربارهٔ نیت تو']];
+const ordinal = (k) => ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'][k - 1] || fa(k) + 'م';
+
+/* link formats (everything after # stays on the phone):
+     #<n>.<d|l>.<day36>.<name>                 one person's card
+     #g.<d|l>.<day36>/<n>.<name>/<n>.<name>    everyone's faal tonight */
+function parse() {
+  const h = decodeURIComponent(location.hash.slice(1) || '');
+  if (h.startsWith('g.')) {
+    const [head, ...items] = location.hash.slice(1).split('/');
+    const [, th, day] = head.split('.');
+    return { group: true, th, day, items: items.filter(Boolean).map((s) => { const i = s.indexOf('.'); return { n: +s.slice(0, i), name: decodeURIComponent(s.slice(i + 1)) }; }) };
+  }
+  const raw = location.hash.slice(1), parts = raw.split('.');
+  return { group: false, n: +parts[0], th: parts[1], day: parts[2], name: decodeURIComponent(parts.slice(3).join('.')) };
+}
+function dateLabel(day36) {
+  const d = day36 ? new Date(parseInt(day36, 36) * 864e5 + 12 * 3600e3) : new Date();
+  try {
+    const parts = new Intl.DateTimeFormat('en-US-u-ca-persian', { day: 'numeric', month: 'numeric' }).formatToParts(d);
+    const m = +parts.find((p) => p.type === 'month').value, dd = +parts.find((p) => p.type === 'day').value;
+    const yalda = (m === 9 && dd >= 27) || (m === 10 && dd <= 2);
+    return (yalda ? 'شب یلدا · ' : '') + new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  } catch (e) { return ''; }
+}
+const cache = {};
+async function load(n) { if (!cache[n]) cache[n] = fetch('data/' + n + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }); return cache[n]; }
+
+function hero(title, sub, day) {
+  return `<div class="hero"><img class="sh" src="art/shamseh-b.webp" alt=""><small>${esc(dateLabel(day))}</small>
+    <h1 class="nast ${isLatin(title) ? 'mix' : ''}">${esc(title)}</h1><div class="no">${sub}</div><img class="st" src="art/still-yalda.webp" alt=""></div>`;
+}
+async function renderOne(n, name, day, label, backTo) {
+  const g = await load(n), t = g.tabir || {};
+  const who = name ? 'فال ' + name : (label || 'فال حافظ');
+  const guide = t.guide || g.couplets[0];
+  document.title = who + ' · غزل ' + n;
+  let h = (backTo ? `<a class="back" href="${backTo}">→ همهٔ فال‌های امشب</a>` : '') +
+    hero(who, 'غزل ' + fa(n) + ' · «' + esc(g.couplets[0][0]) + '»', day) +
+    `<div class="sec"><div class="lbl">بیت راهنما</div><div class="guide"><div>${esc(guide[0])}</div><div class="m2">${esc(guide[1])}</div></div>` +
+    (t.guideMeaning ? `<div class="gm">${esc(t.guideMeaning)}</div>` : '') + '</div>';
+  if (t.sign) h += `<div class="facts"><div><small>نشانهٔ اصلی</small><b>${esc(t.sign)}</b></div><div><small>وضعیت کلی</small><b>${esc(t.state || '')}</b></div></div>`;
+  h += '<div class="sec"><div class="lbl">پیام حافظ برای تو</div>';
+  if (t.main) h += `<p class="t">${esc(t.main)}</p>`;
+  for (const [k, l] of TOPICS) if (t[k]) h += `<h3><i></i>${l}</h3><p class="t">${esc(t[k])}</p>`;
+  h += `<h3><i></i>تعبیر سنتی</h3><p class="t">${esc(g.faal)}</p>` + (t.alt ? `<h3><i></i>تعبیری دیگر</h3><p class="t">${esc(t.alt)}</p>` : '') + '</div>';
+  if (g.rec) h += `<button class="btn" id="listen"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="currentColor"/></svg><span>شنیدن غزل با صدای ${esc(g.rec.artist)}</span></button><audio id="aud" preload="none" src="${esc(g.rec.mp3)}"></audio>`;
+  h += `<div class="sec"><div class="lbl">غزل ${fa(n)}</div><div class="poem" id="poem">${g.couplets.map((c) => `<div class="b"><div>${esc(c[0])}</div><div class="m2">${esc(c[1])}</div></div>`).join('')}</div></div>`;
+  if (g.shahed) h += `<div class="sec"><div class="lbl">شاهد</div><div class="poem"><div class="b"><div>${esc(g.shahed[0])}</div><div class="m2">${esc(g.shahed[1])}</div></div></div></div>`;
+  h += `<button class="btn ghost" id="save">ذخیرهٔ کارت به‌صورت تصویر</button>
+    <div class="foot"><p>فال برای تأمل است، نه پیشگویی.<br>متن غزل و خوانش: گنجور · تعبیر: روزانه، پایگاه فال حافظ، kavehbc/hafez<br>نگاره‌ها: شمسهٔ موزهٔ متروپولیتن</p></div>`;
+  $('#app').innerHTML = h; scrollTo(0, 0);
+  const aud = $('#aud'), btn = $('#listen');
+  if (aud) {
+    let sync = null;
+    btn.onclick = () => {
+      if (aud.paused) aud.play(); else aud.pause();
+      if (!sync) { // the reader's verse timings, so the couplet being read lights up (as on the TV)
+        sync = [];
+        fetch('https://api.ganjoor.net/api/audio/xml/' + g.rec.id).then((r) => r.json()).then((xml) => {
+          const doc = new DOMParser().parseFromString(String(xml), 'text/xml');
+          sync = [...doc.querySelectorAll('SyncInfo')].map((s) => [+s.querySelector('VerseOrder').textContent, +s.querySelector('AudioMiliseconds').textContent])
+            .filter((s) => s[0] >= 0).sort((a, b) => a[1] - b[1]);
+        }).catch(() => {});
+      }
+    };
+    aud.onplay = () => { btn.querySelector('span').textContent = 'توقف'; };
+    aud.onpause = () => { btn.querySelector('span').textContent = 'ادامهٔ شنیدن'; };
+    aud.ontimeupdate = () => {
+      if (!sync || !sync.length) return;
+      let cur = -1; for (const s of sync) if (s[1] <= aud.currentTime * 1000) cur = Math.floor(s[0] / 2);
+      document.querySelectorAll('#poem .b').forEach((b, i) => b.classList.toggle('cur', i === cur));
+    };
+  }
+  $('#save').onclick = () => saveImage(who, n, guide, t, day);
+}
+async function renderGroup(p) {
+  document.title = 'فال‌های امشب';
+  const items = await Promise.all(p.items.map(async (it, i) => ({ ...it, i, g: await load(it.n).catch(() => null) })));
+  let h = hero('فال‌های امشب', fa(items.length) + ' فال · روی هر نام بزنید', p.day) + '<div class="list">';
+  items.forEach((it) => {
+    if (!it.g) return;
+    const nm = it.name || 'نفر ' + ordinal(it.i + 1), t = it.g.tabir || {}, gl = t.guide || it.g.couplets[0];
+    h += `<a href="#${it.n}.${p.th}.${p.day}.${encodeURIComponent(it.name)}" data-back="1"><b class="${isLatin(nm) ? 'mix' : ''}">${esc(nm)}</b><span class="n">غزل ${fa(it.n)}</span><div class="g">${esc(gl[0])}<br>${esc(gl[1])}</div></a>`;
+  });
+  $('#app').innerHTML = h + '</div><div class="foot"><p>فال برای تأمل است، نه پیشگویی.</p></div>';
+  sessionStorage.setItem('hafez.group', location.hash);
+}
+/** a keepsake picture of the card, drawn on the phone (nothing leaves it) */
+async function saveImage(who, n, guide, t, day) {
+  await document.fonts.ready;
+  const paper = document.documentElement.classList.contains('paper');
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const col = paper ? { bg: '#efe2c6', ink: '#2b1d17', mute: '#7a634d', gold: '#9c7330' } : { bg: '#160d10', ink: '#f1e6d0', mute: '#ab977f', gold: '#d2ad65' };
+  x.fillStyle = col.bg; x.fillRect(0, 0, W, H);
+  const img = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const sh = await img('art/shamseh-b.webp'), st = await img('art/still-yalda.webp');
+  if (sh) { x.globalAlpha = .25; x.drawImage(sh, W / 2 - 520, -260, 1040, 1040); x.globalAlpha = 1; }
+  x.direction = 'rtl'; x.textAlign = 'center';
+  x.fillStyle = col.mute; x.font = '34px Vazirmatn'; x.fillText(dateLabel(day), W / 2, 120);
+  x.fillStyle = col.gold; x.font = isLatin(who) ? '600 108px Vazirmatn' : '170px IranNastaliq'; x.fillText(who, W / 2, isLatin(who) ? 300 : 320);
+  x.fillStyle = col.mute; x.font = '34px Vazirmatn'; x.fillText('غزل ' + fa(n), W / 2, 400);
+  if (st) x.drawImage(st, W / 2 - 300, 440, 600, 600 * st.height / st.width);
+  x.fillStyle = col.ink; for (const [k, y] of [[0, 1010], [1, 1090]]) { let f = 50; do { x.font = f + 'px Parastoo'; f -= 2; } while (x.measureText(guide[k]).width > W - 100 && f > 26); x.fillText(guide[k], W / 2, y); }
+  const fit = (s, px, weight, max) => { let f = px; do { x.font = `${weight} ${f}px Vazirmatn`; f -= 2; } while (x.measureText(s).width > max && f > 18); };
+  if (t.sign) { x.fillStyle = col.gold; const s = t.sign + '  ·  ' + (t.state || ''); fit(s, 38, 600, W - 120); x.fillText(s, W / 2, 1185); }
+  x.fillStyle = col.mute; x.font = '30px Vazirmatn'; x.fillText('فال حافظ', W / 2, 1290);
+  c.toBlob(async (blob) => {
+    const file = new File([blob], 'fal-hafez-' + n + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: who }); return; } catch (e) { /* cancelled */ } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  }, 'image/png');
+}
+async function route() {
+  const p = parse();
+  document.documentElement.classList.toggle('paper', p.th === 'l');
+  try {
+    if (p.group) await renderGroup(p);
+    else if (p.n >= 1 && p.n <= 495) {
+      const back = sessionStorage.getItem('hafez.group');
+      await renderOne(p.n, p.name, p.day, '', back && back !== location.hash ? back : '');
+    } else $('#app').innerHTML = '<div class="err">این پیوند کامل نیست.<br>کد را دوباره از تلویزیون اسکن کنید.</div>';
+  } catch (e) { $('#app').innerHTML = '<div class="err">کارت باز نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.</div>'; }
+  document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
