@@ -45,6 +45,10 @@ h3 i { display: inline-block; width: 7px; height: 7px; transform: rotate(45deg);
 .poem .b:last-child { border: 0; }
 .poem .b.cur { color: var(--gold); }
 .poem .m2 { padding-right: 24px; }
+.poem .mn { display: none; font-family: Vazirmatn, sans-serif; font-size: 13.5px; line-height: 1.9; color: var(--mute); padding: 4px 0 2px; }
+.poem .mn i { font-style: normal; opacity: .75; font-size: 12px; }
+.poem.show-mean .mn { display: block; }
+.src { font-size: 11.5px; color: var(--mute); opacity: .8; margin: 4px 0 6px; }
 .foot { text-align: center; padding: 22px 28px 40px; }
 .foot p { font-size: 12px; color: var(--mute); margin-top: 18px; line-height: 1.9; }
 .list a { display: block; padding: 16px 28px; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; }
@@ -63,7 +67,6 @@ const FA = '۰۱۲۳۴۵۶۷۸۹', fa = (s) => String(s).replace(/\d/g, (d) => F
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isLatin = (s) => /[A-Za-z]/.test(s || '');
 const $ = (s) => document.querySelector(s);
-const TOPICS = [['love', 'عشق و رابطه'], ['work', 'کار و مال'], ['warn', 'موانع و هشدارها'], ['result', 'نتیجهٔ نیت'], ['advice', 'توصیهٔ حافظ'], ['intent', 'دربارهٔ نیت تو']];
 const ordinal = (k) => ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'][k - 1] || fa(k) + 'م';
 
 /* link formats (everything after # stays on the phone):
@@ -104,16 +107,19 @@ async function renderOne(n, name, day, label, backTo) {
     hero(who, 'غزل ' + fa(n) + ' · «' + esc(g.couplets[0][0]) + '»', day) +
     `<div class="sec"><div class="lbl">بیت راهنما</div><div class="guide"><div>${esc(guide[0])}</div><div class="m2">${esc(guide[1])}</div></div>` +
     (t.guideMeaning ? `<div class="gm">${esc(t.guideMeaning)}</div>` : '') + '</div>';
-  if (t.sign) h += `<div class="facts"><div><small>نشانهٔ اصلی</small><b>${esc(t.sign)}</b></div><div><small>وضعیت کلی</small><b>${esc(t.state || '')}</b></div></div>`;
-  h += '<div class="sec"><div class="lbl">پیام حافظ برای تو</div>';
-  if (t.main) h += `<p class="t">${esc(t.main)}</p>`;
-  for (const [k, l] of TOPICS) if (t[k]) h += `<h3><i></i>${l}</h3><p class="t">${esc(t[k])}</p>`;
-  h += `<h3><i></i>تعبیر سنتی</h3><p class="t">${esc(g.faal)}</p>` + (t.alt ? `<h3><i></i>تعبیری دیگر</h3><p class="t">${esc(t.alt)}</p>` : '') + '</div>';
+  // only readings taken from sources, each credited (no templates, nothing written for the app)
+  h += '<div class="sec"><div class="lbl">تعبیر فال</div>' + `<p class="t">${esc(g.faal)}</p><div class="src">پایگاه فال حافظ</div>`;
+  if (t.alt) h += `<h3><i></i>تعبیری دیگر</h3><p class="t">${esc(t.alt)}</p><div class="src">kavehbc/hafez</div>`;
+  if (t.tafsir) h += `<h3><i></i>تفسیر</h3><p class="t">${esc(t.tafsir)}</p><div class="src">عصر ایران (asriran.com)</div>`;
+  h += '</div>';
   if (g.rec) h += `<button class="btn" id="listen"><svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="currentColor"/></svg><span>شنیدن غزل با صدای ${esc(g.rec.artist)}</span></button><audio id="aud" preload="none" src="${esc(g.rec.mp3)}"></audio>`;
-  h += `<div class="sec"><div class="lbl">غزل ${fa(n)}</div><div class="poem" id="poem">${g.couplets.map((c) => `<div class="b"><div>${esc(c[0])}</div><div class="m2">${esc(c[1])}</div></div>`).join('')}</div></div>`;
+  const mean = g.meanings || [];
+  h += `<div class="sec"><div class="lbl">غزل ${fa(n)}</div><div class="poem" id="poem">${g.couplets.map((c, i) => `<div class="b"><div>${esc(c[0])}</div><div class="m2">${esc(c[1])}</div>` +
+    (mean[i] && mean[i][0] ? `<div class="mn">${esc(mean[i][0])}${mean[i][1] ? '<i> · معنی به کمک هوش مصنوعی (گنجور)</i>' : ''}</div>` : '') + '</div>').join('')}</div>` +
+    (mean.some((m) => m && m[0]) ? '<button class="btn ghost" id="mtoggle">نمایش معنی بیت‌ها</button><div class="src" style="text-align:center">معنی بیت‌ها: گنجور</div>' : '') + '</div>';
   if (g.shahed) h += `<div class="sec"><div class="lbl">شاهد</div><div class="poem"><div class="b"><div>${esc(g.shahed[0])}</div><div class="m2">${esc(g.shahed[1])}</div></div></div></div>`;
   h += `<button class="btn ghost" id="save">ذخیرهٔ کارت به‌صورت تصویر</button>
-    <div class="foot"><p>فال برای تأمل است، نه پیشگویی.<br>متن غزل و خوانش: گنجور · تعبیر: روزانه، پایگاه فال حافظ، kavehbc/hafez<br>نگاره‌ها: شمسهٔ موزهٔ متروپولیتن</p></div>`;
+    <div class="foot"><p>فال برای تأمل است، نه پیشگویی.<br>متن غزل، معنی بیت‌ها و خوانش: گنجور · بیت راهنما: روزانه · تعبیر: پایگاه فال حافظ، kavehbc/hafez، عصر ایران<br>نگاره‌ها: شمسهٔ موزهٔ متروپولیتن</p></div>`;
   $('#app').innerHTML = h; scrollTo(0, 0);
   const aud = $('#aud'), btn = $('#listen');
   if (aud) {
@@ -138,6 +144,7 @@ async function renderOne(n, name, day, label, backTo) {
     };
   }
   $('#save').onclick = () => saveImage(who, n, guide, t, day);
+  const mt = $('#mtoggle'); if (mt) mt.onclick = () => { const on = $('#poem').classList.toggle('show-mean'); mt.textContent = on ? 'پنهان کردن معنی بیت‌ها' : 'نمایش معنی بیت‌ها'; };
 }
 async function renderGroup(p) {
   document.title = 'فال‌های امشب';
@@ -168,7 +175,6 @@ async function saveImage(who, n, guide, t, day) {
   if (st) x.drawImage(st, W / 2 - 300, 440, 600, 600 * st.height / st.width);
   x.fillStyle = col.ink; for (const [k, y] of [[0, 1010], [1, 1090]]) { let f = 50; do { x.font = f + 'px Parastoo'; f -= 2; } while (x.measureText(guide[k]).width > W - 100 && f > 26); x.fillText(guide[k], W / 2, y); }
   const fit = (s, px, weight, max) => { let f = px; do { x.font = `${weight} ${f}px Vazirmatn`; f -= 2; } while (x.measureText(s).width > max && f > 18); };
-  if (t.sign) { x.fillStyle = col.gold; const s = t.sign + '  ·  ' + (t.state || ''); fit(s, 38, 600, W - 120); x.fillText(s, W / 2, 1185); }
   x.fillStyle = col.mute; x.font = '30px Vazirmatn'; x.fillText('فال حافظ', W / 2, 1290);
   c.toBlob(async (blob) => {
     const file = new File([blob], 'fal-hafez-' + n + '.png', { type: 'image/png' });
